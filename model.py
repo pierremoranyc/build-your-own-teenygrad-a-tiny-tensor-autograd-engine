@@ -135,8 +135,14 @@ def reshape(self, new_shape):
     x = LazyBuffer(x)
     return x
 
-# Step 11 - lazybuffer_expand (not yet solved)
-# TODO: implement
+# Step 11 - lazybuffer_expand
+def expand(self, new_shape):
+    # TODO: broadcast this buffer's size-1 dims out to new_shape 
+    x = self._np 
+
+    x = np.broadcast_to(x,new_shape)
+    x = LazyBuffer(x)
+    return x
 
 # Step 12 - lazybuffer_permute (not yet solved)
 # TODO: implement
