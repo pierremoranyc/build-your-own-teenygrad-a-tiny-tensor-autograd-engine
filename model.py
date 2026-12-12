@@ -144,8 +144,13 @@ def expand(self, new_shape):
     x = LazyBuffer(x)
     return x
 
-# Step 12 - lazybuffer_permute (not yet solved)
-# TODO: implement
+# Step 12 - lazybuffer_permute
+def permute(self, order):
+    # TODO: return a new LazyBuffer with axes reordered according to order
+    data = self._np
+    if sorted(order) != list(range(data.ndim)):
+        raise ValueError("order must use each axis exactly once")
+    return LazyBuffer(data.transpose(order))
 
 # Step 13 - Function (not yet solved)
 # TODO: implement
