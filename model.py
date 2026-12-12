@@ -42,20 +42,24 @@ class LazyBuffer:
         self.shape = tuple(int(d) for d in self._np.shape)
         self.dtype = self._np.dtype 
 
-        def __array__():
-            return np.asarray(self._np, dtype=dtype)
-        def __float__():
-            if self._np.ndim != 0:
-                raise TypeError(f" Only 0D data")
-                
-            return float(self._np)
-        def __repr__():
-            return repr(self._np)
-        def __str__():
-            return str(self._np)
+    def __array__():
+        return np.asarray(self._np, dtype=dtype)
+    def __float__():
+        if self._np.ndim != 0:
+            raise TypeError(f" Only 0D data")
+        return float(self._np)
+    def __repr__():
+        return repr(self._np)
+    def __str__():
+        return str(self._np)
 
-# Step 5 - lazybuffer_const (not yet solved)
-# TODO: implement
+# Step 5 - lazybuffer_const
+def const(value, shape):
+    # TODO: Create a new LazyBuffer of the given shape filled with a constant value.
+    array = np.full(tuple(shape),value,dtype=np.float32)
+    return LazyBuffer(array)
+    
+LazyBuffer.const = staticmethod(const)
 
 # Step 6 - rand (not yet solved)
 # TODO: implement
