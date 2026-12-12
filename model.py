@@ -152,8 +152,21 @@ def permute(self, order):
         raise ValueError("order must use each axis exactly once")
     return LazyBuffer(data.transpose(order))
 
-# Step 13 - Function (not yet solved)
-# TODO: implement
+# Step 13 - Function
+class Function:
+    def __init__(self, *tensors):
+        # TODO: record needs_input_grad, requires_grad, and parents for backpro
+        
+        self.needs_input_grad = [t.requires_grad for t in tensors]
+        if any(t is True for t in self.needs_input_grad):
+            self.requires_grad = True 
+        elif None in self.needs_input_grad:
+            self.requires_grad = None
+        else:
+            self.requires_grad = False
+        
+        if self.requires_grad == True:
+            self.parents = tensors
 
 # Step 14 - function_forward_backward_stubs (not yet solved)
 # TODO: implement
