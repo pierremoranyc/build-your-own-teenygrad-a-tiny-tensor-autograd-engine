@@ -369,8 +369,13 @@ class Div(Function):
         y_grad = lazybuffer_binary_e(neg_g,B.MUL,az_dy) if self.needs_input_grad[1] else None 
         return x_grad, y_grad
 
-# Step 26 - sum_function_forward (not yet solved)
-# TODO: implement
+# Step 26 - sum_function_forward
+class Sum(Function):
+    def forward(self, x, axis):
+        # TODO: Reduce x with ReduceOps.SUM over axis (keepdims) and cache shape/axis
+        
+        a = LazyBuffer(x._np.sum(axis=axis,keepdims=True))
+        return a
 
 # Step 27 - sum_function_backward (not yet solved)
 # TODO: implement
