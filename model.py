@@ -509,8 +509,20 @@ def tensor_from_data(data, requires_grad=False):
     
     return Tensor(buffer,requires_grad=requires_grad)
 
-# Step 36 - tensor_creation_helpers (not yet solved)
-# TODO: implement
+# Step 36 - tensor_creation_helpers
+def tensor_creation_helpers():
+    # TODO: return (zeros_fn, ones_fn, full_fn) building constant-filled Tensors
+    def full_fn(shape,value):
+        t = LazyBuffer.const(value,shape)
+        return tensor_from_data(t) 
+    
+    def zeros_fn(shape):
+        return full_fn(shape,0.0)
+    
+    def ones_fn(shape):
+        return full_fn(shape,1.0)
+
+    return zeros_fn, ones_fn, full_fn
 
 # Step 37 - tensor_randn (not yet solved)
 # TODO: implement
