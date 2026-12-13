@@ -396,8 +396,26 @@ class Max(Function):
         self.a = LazyBuffer(out)
         return self.a
 
-# Step 29 - max_function_backward (not yet solved)
-# TODO: implement
+# Step 29 - max_function_backward
+def backward(self, grad_output):
+    # TODO: route grad_output back to the input elements that were the maximum
+    U,B,R,_ = make_op_enums()
+
+    input_shape = self.x._np.shape
+    a_exp = expand(self.a,input_shape)
+    mask = lazybuffer_binary_e(self.x,B.CMPLT,a_exp)
+    ones_matrix = LazyBuffer(np.ones(input_shape))
+    max_is_1s = lazybuffer_binary_e(ones_matrix,B.SUB,mask)
+    max_is_1s_r = r(max_is_1s,R.SUM,self.axis)
+    counts = expand(max_is_1s_r,input_shape)
+    div = lazybuffer_binary_e(max_is_1s,B.DIV,counts)
+    grad_exp = expand(grad_output,input_shape)
+    result = lazybuffer_binary_e(div,B.MUL,grad_exp)
+    return result 
+   
+
+
+Max.backward = backward
 
 # Step 30 - Reshape (not yet solved)
 # TODO: implement
