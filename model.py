@@ -524,8 +524,21 @@ def tensor_creation_helpers():
 
     return zeros_fn, ones_fn, full_fn
 
-# Step 37 - tensor_randn (not yet solved)
-# TODO: implement
+# Step 37 - tensor_randn
+def tensor_randn(shape, seed=None, requires_grad=False):
+    # TODO: Create a Tensor of standard-normal samples for the given shape.
+    shape = tuple(int(d) for d in shape)
+    uniform_buffer = rand((2,*shape),seed=seed)
+    u = uniform_buffer._np
+    u1 = u[0]
+    u2 = u[1]
+    u1_clip = np.clip(u1,1e-12,1.0)
+    log_u1 = np.log(u1_clip)
+    radius = np.sqrt(-2 * log_u1)
+    angle = np.pi * u2 
+    r_c = radius * np.cos(angle)
+    z = r_c.astype(np.float32)
+    return tensor_from_data(z, requires_grad=requires_grad)
 
 # Step 38 - build_topological_order (not yet solved)
 # TODO: implement
