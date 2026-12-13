@@ -267,8 +267,21 @@ class Exp(Function):
         grad = lazybuffer_binary_e(grad_output,B.MUL,self.a)
         return grad
 
-# Step 20 - Sqrt (not yet solved)
-# TODO: implement
+# Step 20 - Sqrt
+class Sqrt(Function):
+    def forward(self, x):
+        # TODO: compute the elementwise square root and cache it for backward
+        U,_,_,_ = make_op_enums()
+        self.a = x.e(U.SQRT)
+        return self.a 
+
+    def backward(self, grad_output):
+        _,B,_,_ = make_op_enums()
+
+        denominator = self.a._np * 2 
+        den = LazyBuffer(denominator)
+        grad = lazybuffer_binary_e(grad_output,B.DIV,den)
+        return grad
 
 # Step 21 - Sigmoid (not yet solved)
 # TODO: implement
