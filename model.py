@@ -430,8 +430,15 @@ class Reshape(Function):
         g = reshape(grad_output,self.input_shape)
         return g
 
-# Step 31 - expand_function_forward (not yet solved)
-# TODO: implement
+# Step 31 - expand_function_forward
+def expand_function_forward(ctx, x, shape):
+    # TODO: cache x.shape on ctx, then broadcast x to the target shape
+    ctx.input_shape = x.shape 
+    new_shape = tuple(int(d) for d in shape)
+    broad_x = np.broadcast_to(x._np,new_shape)
+    x_con = np.ascontiguousarray(broad_x)
+    result = LazyBuffer(x_con)
+    return result
 
 # Step 32 - expand_function_backward (not yet solved)
 # TODO: implement
