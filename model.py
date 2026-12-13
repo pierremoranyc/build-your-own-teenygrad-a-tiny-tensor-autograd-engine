@@ -315,8 +315,21 @@ class Add(Function):
         y_grad = grad_output if self.needs_input_grad[1] else None
         return x_grad,y_grad
 
-# Step 23 - Sub (not yet solved)
-# TODO: implement
+# Step 23 - Sub
+class Sub(Function):
+    def forward(self, x, y):
+        # TODO: return the elementwise difference x - y as a LazyBuffer
+        _,B,_,_ = make_op_enums()
+        a = lazybuffer_binary_e(x,B.SUB,y)
+        return a 
+
+    def backward(self, grad_output):
+        # TODO: return gradients for x and y (None where grad is not needed)
+        U,_,_,_ = make_op_enums()
+        x_grad = grad_output if self.needs_input_grad[0] else None 
+        y_grad =  grad_output.e(U.NEG) if self.needs_input_grad[1] else None 
+
+        return x_grad, y_grad
 
 # Step 24 - Mul (not yet solved)
 # TODO: implement
