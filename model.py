@@ -440,8 +440,17 @@ def expand_function_forward(ctx, x, shape):
     result = LazyBuffer(x_con)
     return result
 
-# Step 32 - expand_function_backward (not yet solved)
-# TODO: implement
+# Step 32 - expand_function_backward
+def expand_function_backward(ctx, grad_output):
+    # TODO: Sum grad_output over the broadcast axes back to ctx.input_shape...
+    U,B,R,_ = make_op_enums()
+    axes = []
+    for i in range(len(ctx.input_shape)):
+        if ctx.input_shape[i] == 1 and grad_output.shape[i] != 1:
+            axes.append(i)
+    axes = tuple(axes)
+    grad_out_r = r(grad_output,R.SUM,axes)
+    return grad_out_r
 
 # Step 33 - permute_function_forward_backward (not yet solved)
 # TODO: implement
