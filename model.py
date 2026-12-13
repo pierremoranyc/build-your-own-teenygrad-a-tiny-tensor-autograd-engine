@@ -417,8 +417,18 @@ def backward(self, grad_output):
 
 Max.backward = backward
 
-# Step 30 - Reshape (not yet solved)
-# TODO: implement
+# Step 30 - Reshape
+class Reshape(Function):
+    def forward(self, x, shape):
+        # TODO: cache the input shape and return x reshaped to shape
+        self.input_shape = x.shape
+        a = reshape(x,shape)
+        return a 
+
+    def backward(self, grad_output):
+        # TODO: reshape the gradient back to the cached input shape
+        g = reshape(grad_output,self.input_shape)
+        return g
 
 # Step 31 - expand_function_forward (not yet solved)
 # TODO: implement
