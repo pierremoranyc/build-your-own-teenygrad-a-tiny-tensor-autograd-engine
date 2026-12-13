@@ -233,8 +233,23 @@ class Relu(Function):
         grad = lazybuffer_binary_e(grad_output,B.MUL,mask)
         return grad
 
-# Step 18 - Log (not yet solved)
-# TODO: implement
+# Step 18 - Log
+class Log(Function):
+    def forward(self, x):
+        # TODO: return the natural log of x and save x for backward
+        U,_,_,_ = make_op_enums()
+        self.x = x
+        self.a = self.x.e(U.LOG)
+        return self.a
+
+
+    def backward(self, grad_output):
+        # TODO: return the gradient of log with respect to its input
+        _,B,_,_ = make_op_enums()
+        
+        
+        grad = lazybuffer_binary_e(grad_output,B.DIV,self.x)
+        return grad
 
 # Step 19 - Exp (not yet solved)
 # TODO: implement
