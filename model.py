@@ -377,8 +377,14 @@ class Sum(Function):
         a = LazyBuffer(x._np.sum(axis=axis,keepdims=True))
         return a
 
-# Step 27 - sum_function_backward (not yet solved)
-# TODO: implement
+# Step 27 - sum_function_backward
+def backward(self, grad_output):
+    # TODO: broadcast the summed gradient back to the original input shape
+    
+    grad_output = np.broadcast_to(grad_output._np,self.input_shape)
+    g = np.ascontiguousarray(grad_output)
+    g = LazyBuffer(g)
+    return g
 
 # Step 28 - max_function_forward (not yet solved)
 # TODO: implement
