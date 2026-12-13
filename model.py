@@ -452,8 +452,18 @@ def expand_function_backward(ctx, grad_output):
     grad_out_r = r(grad_output,R.SUM,axes)
     return grad_out_r
 
-# Step 33 - permute_function_forward_backward (not yet solved)
-# TODO: implement
+# Step 33 - permute_function_forward_backward
+def permute_function_forward_backward():
+    # TODO: return (forward, backward); forward reorders axes, backward inverts the order
+    def forward(ctx, x, order):
+        ctx.order = order
+        return permute(x,order)
+    
+    def backward(ctx, grad_output):
+        inv = argsort(ctx.order)
+        return permute(grad_output,inv)
+    
+    return forward, backward
 
 # Step 34 - Tensor (not yet solved)
 # TODO: implement
