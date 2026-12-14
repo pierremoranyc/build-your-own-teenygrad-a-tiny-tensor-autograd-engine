@@ -678,8 +678,41 @@ def bind_movement_tensor_methods():
     }
     return methods
 
-# Step 44 - bind_reduce_tensor_methods (not yet solved)
-# TODO: implement
+# Step 44 - bind_reduce_tensor_methods
+def bind_reduce_tensor_methods():
+    # TODO: attach sum and max reduction methods to the Tensor class
+    
+    def _axes(ndim,axis):
+        if axis is None:
+            return tuple(range(ndim))
+        elif isinstance(axis,int):
+            return (axis % ndim,)
+        else:
+            return tuple(a % ndim for a in axis)
+    
+    def _np(self):
+        return self._np
+    
+    def sum(self, axis=None, keepdim=False):
+        ndim = len(self.shape)
+        axes = _axes(ndim,axis=axis)
+        result = Sum.apply(self,axis=axes)
+        if keepdim:
+            return result
+        new_shape = tuple(d for i,d in enumerate(self.shape) if i not in axes)
+        return Reshape.apply(result,shape=new_shape)
+
+    def max(self, axis=None, keepdim=False):
+        ndim = len(self.shape)
+        axes = _axes(ndim,axis=axis)
+        result = Max.apply(self,axis=axes)
+        if keepdim:
+            return result 
+        new_shape = tuple(d for i,d in enumerate(self.shape) if i not in axes)
+        return Reshape.apply(result,shape=new_shape)
+
+    Tensor.sum = sum 
+    Tensor.max = max
 
 # Step 45 - tensor_mean (not yet solved)
 # TODO: implement
