@@ -605,8 +605,19 @@ def bind_unary_tensor_methods():
 
     return methods
 
-# Step 41 - broadcasted (not yet solved)
-# TODO: implement
+# Step 41 - broadcasted
+def broadcasted(x, y):
+    # TODO: align two tensors to one common shape so an elementwise op can run
+    x = x.data._np
+    y = y.data._np
+
+    ax, ay = np.broadcast_arrays(x,y)
+    ax = np.ascontiguousarray(ax,dtype=np.float32)
+    ay = np.ascontiguousarray(ay,dtype=np.float32)
+    ax = tensor_from_data(ax)
+    ay = tensor_from_data(ay)
+
+    return ax,ay
 
 # Step 42 - bind_binary_tensor_methods (not yet solved)
 # TODO: implement
