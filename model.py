@@ -559,8 +559,29 @@ def build_topological_order(tensor):
 
     return order
 
-# Step 39 - tensor_backward (not yet solved)
-# TODO: implement
+# Step 39 - tensor_backward
+def tensor_backward(tensor):
+    # TODO: seed root grad with ones, run each backward in reverse topo order
+    tensor.grad = Tensor(LazyBuffer(np.ones(tensor.shape,dtype=np.float32)))
+    order = build_topological_order(tensor)
+    for n in reversed(order):
+        if n._ctx is None or n.grad is None:
+            continue
+        grads = n._ctx.backward(n.grad.data)
+        if not isinstance (grads, (tuple,list)):
+            grads = (grads,)
+        for parent, g in zip(n._ctx.parents,grads):
+            if g is None or not parent.requires_grad:
+                continue
+            if parent.grad is None:
+                parent.grad = Tensor(g)
+            else:
+                existing = parent.grad.data._np
+                incoming = g._np
+                total = existing + incoming
+                parent.grad = Tensor(LazyBuffer(total))
+
+    return None
 
 # Step 40 - bind_unary_tensor_methods (not yet solved)
 # TODO: implement
