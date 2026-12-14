@@ -780,8 +780,31 @@ def tensor_softmax(x, axis=-1):
 
     return out
 
-# Step 49 - tensor_log_softmax (not yet solved)
-# TODO: implement
+# Step 49 - tensor_log_softmax
+def tensor_log_softmax(x, axis=-1):
+    # TODO: compute the log of the softmax of x along axis, numerically stable
+    if hasattr(x,"_np"):
+        x = x._np
+    elif hasattr(x,"lazydata"):
+        x = x.lazydata._np
+    elif hasattr(x,"data"):
+        x = x.data._np
+    else: 
+        x = np.array(x)
+
+    x = np.asarray(x, dtype=np.float64)
+
+    
+    m = x.max(axis=axis,keepdims=True)
+    shifted = x - m 
+    lse = np.log(np.exp(shifted).sum(axis=axis, keepdims=True))
+    out = shifted - lse 
+    class Result:
+        def __init__(self,array):
+            self.array = array 
+        def numpy(self):
+            return self.array 
+    return Result(out)
 
 # Step 50 - sparse_categorical_cross_entropy (not yet solved)
 # TODO: implement
