@@ -915,8 +915,54 @@ def accuracy(logits, labels):
 
     return accuracy
 
-# Step 57 - train_mlp (not yet solved)
-# TODO: implement
+# Step 57 - train_mlp
+def train_mlp(X, y, epochs=50, learning_rate=0.1, hidden=16, seed=0):
+    # TODO: build an MLP for X, y and run gradient descent, returning (model, loss_history)
+    X = np.asarray(X,dtype=np.float32)
+    y = np.asarray(y,dtype=np.int64).reshape(-1)
+
+    n_features = X.shape[1]
+    n_classes = int(y.max() + 1)
+    losses = []
+
+    model = MLP(in_features=n_features,hidden=hidden,out_features=n_classes,seed=seed)
+    for i in range(epochs):
+        W1,b1 = model.l1.parameters()
+        W2,b2 = model.l2.parameters()
+        W1 = W1.numpy()
+        b1 = b1.numpy()
+        W2 = W2.numpy()
+        b2 = b2.numpy()
+
+        z1 = X @ W1 + b1 
+        a = np.maximum(0.0,z1)
+        logits = a @ W2 + b2
+
+        loss = sparse_categorical_cross_entropy(tensor_from_data(logits),y)
+        losses.append(float(loss.numpy()))
+        
+        shifted = logits - logits.max(axis=-1,keepdims=True)
+        e = np.exp(shifted)
+        probs = e / e.sum(axis=-1,keepdims=True)
+
+        N = X.shape[0]
+
+        dlogits = probs.copy()
+        dlogits[np.arange(N),y] -= 1.0
+        dlogits /= N 
+
+        dW2 = a.T @ dlogits
+        db2 = dlogits.sum(axis=0)
+        da = dlogits @ W2.T
+        dz1 = da * (z1 > 0)
+        dW1 = X.T @ dz1 
+        db1 = dz1.sum(axis=0)
+
+        W1 -= learning_rate * dW1 
+        b1 -= learning_rate * db1 
+        W2 -= learning_rate * dW2 
+        b2 -= learning_rate * db2
+    return model, losses
 
 # Step 58 - evaluate_mlp (not yet solved)
 # TODO: implement
