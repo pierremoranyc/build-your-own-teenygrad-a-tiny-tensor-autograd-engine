@@ -763,8 +763,22 @@ def tensor_matmul_2d(a, b):
 
     return tensor_from_data(prod)
 
-# Step 48 - tensor_softmax (not yet solved)
-# TODO: implement
+# Step 48 - tensor_softmax
+def tensor_softmax(x, axis=-1):
+    # TODO: turn logits into a probability distribution along the given axis
+    bind_reduce_tensor_methods()
+    bind_binary_tensor_methods()
+
+    for name, method in bind_unary_tensor_methods().items():
+        setattr(Tensor,name,method)
+    
+    m = x.max(axis=axis,keepdim=True)
+    res = x.sub(m)
+    e = res.exp()
+    exp_sum = e.sum(axis=axis,keepdim=True)
+    out = e.div(exp_sum)
+
+    return out
 
 # Step 49 - tensor_log_softmax (not yet solved)
 # TODO: implement
