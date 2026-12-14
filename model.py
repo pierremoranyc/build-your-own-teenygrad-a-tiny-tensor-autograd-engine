@@ -854,8 +854,22 @@ class MLP:
         # TODO: return combined parameter list of both layers
         return self.l1.parameters() + self.l2.parameters()
 
-# Step 53 - sgd_step (not yet solved)
-# TODO: implement
+# Step 53 - sgd_step
+def sgd_step(parameters, learning_rate):
+    # TODO: Update each parameter in place by subtracting lr times its gradient. 
+    def _np(x):
+        if isinstance(x, LazyBuffer):
+            return x._np
+        else:
+            return np.array(x,dtype=np.float32)
+
+    for t in parameters:
+        if t.grad is not None:
+            weights = _np(t.data)
+            gradients = _np(t.grad.data)
+            update = weights - learning_rate * gradients
+            t.data = LazyBuffer(update)
+    return None
 
 # Step 54 - zero_grad (not yet solved)
 # TODO: implement
