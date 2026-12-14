@@ -721,8 +721,30 @@ def tensor_mean(x, axis=None, keepdim=False):
     out = arr.mean(axis=axis,keepdims=keepdim)
     return tensor_from_data(out)
 
-# Step 46 - tensor_transpose (not yet solved)
-# TODO: implement
+# Step 46 - tensor_transpose
+def tensor_transpose(x, ax1=-2, ax2=-1):
+    # TODO: swap axes ax1 and ax2 of tensor x using a permutation
+    options = ['lazydata', 'data', '_lazydata', 'buffer', '_data']
+    
+    def get_name():
+        for n in options:
+            if hasattr(x, n):
+                return n 
+        return None 
+    name = get_name()
+    buf = getattr(x,name)
+
+    if hasattr(buf,"_np"):
+        arr = buf._np
+    else:
+        arr = buf 
+    n = len(arr.shape)
+    a1 = ax1 % n 
+    a2 = ax2 % n 
+    order = list(range(n))
+
+    order[a1], order[a2] = order[a2], order[a1]
+    return x.permute(order)
 
 # Step 47 - tensor_matmul_2d (not yet solved)
 # TODO: implement
